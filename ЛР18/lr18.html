@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма обратной связи - ЛР 18</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        input:focus:invalid {
+            border-color: red;
+        }
+        input:focus:valid {
+            border-color: green;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="feedbackForm" novalidate>
+        <h2>Форма обратной связи</h2>
+
+        <div>
+            <label for="fullName">Имя Фамилия</label>
+            <input type="text" id="fullName" name="fullName" required oninput="this.value = this.value.toUpperCase(); validateFullName();" onblur="validateFullName()">
+            <span class="error-message" id="fullNameError"></span>
+        </div>
+
+        <div>
+            <label for="email">E-mail</label>
+            <input type="text" id="email" name="email" required onblur="validateEmail()">
+            <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div>
+            <label for="phone">Номер телефона (Беларусь)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+375 (XX) XXX-XX-XX" required oninput="applyPhoneMask(this)" onblur="validatePhone(this.value)">
+            <span class="error-message" id="phoneError"></span>
+        </div>
+
+        <div>
+            <label for="birthDate">Дата рождения</label>
+            <input type="date" id="birthDate" name="birthDate" required>
+            <span class="error-message" id="birthDateError"></span>
+        </div>
+
+        <div>
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" minlength="10" maxlength="300" required onblur="validateMessage()"></textarea>
+            <span class="error-message" id="messageError"></span>
+        </div>
+
+        <button type="submit">Отправить</button>
+    </form>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

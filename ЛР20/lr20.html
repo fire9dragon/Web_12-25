@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Демонстрация slideDown()</title>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<style>
+/* Стиль для блоков */
+.box {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    /* Важно: display:none; нужен для того, чтобы slideDown() мог показать элемент */
+    display: none; 
+}
+</style>
+
+<script>
+// Код выполняется только после полной загрузки документа (событие Ready) [cite: 62, 64]
+$(document).ready(function () {
+    // Находим элемент <button> и связываем с ним событие click() [cite: 102-103]
+    $("button").click(function () {
+        // Применяем slideDown() к трем разным элементам с разными скоростями
+        
+        // 1. Без параметра (скорость по умолчанию, 400 мс) [cite: 362]
+        $("#div1").slideDown(); 
+        
+        // 2. С параметром "slow" [cite: 365]
+        $("#div2").slideDown("slow"); 
+        
+        // 3. С параметром в миллисекундах (3000 мс = 3 секунды) [cite: 365]
+        $("#div3").slideDown(3000); 
+    });
+});
+</script>
+</head>
+
+<body>
+
+<h2>Метод slideDown()</h2>
+
+<p>Нажмите на кнопку, чтобы увидеть скольжение (плавное появление) блоков с разной скоростью.</p>
+
+<button>Запустить slideDown</button>
+
+<br><br>
+
+<div id="div1" class="box" style="background-color:red;">Быстро</div>
+<div id="div2" class="box" style="background-color:green; ">Медленно</div>
+<div id="div3" class="box" style="background-color:blue;">Очень медленно (3 сек)</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Template</title>
+    <link href="bootstrap/bootstrap-3.3.7-dist/css/bootstrap.css" rel="stylesheet">
+    <style>
+        /* Вспомогательные стили для визуализации блоков */
+        .header, .left_menu, .content, .right_menu, .footer_left, .footer_right {
+            border: 1px solid #000;
+            min-height: 50px;
+            line-height: 50px;
+            text-align: center;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 header">
+                <div class="col-xs-6">Левая часть шапки</div>
+                <div class="col-xs-6">Правая часть шапки</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-3 left_menu">Левое меню</div>
+
+            <div class="col-xs-12 col-sm-6 content">Контент</div>
+            
+            <div class="col-xs-12 col-sm-3 right_menu">Правое меню</div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 footer_left">Левая часть подвала</div>
+
+            <div class="col-xs-12 col-sm-6 footer_right">Правая часть подвала</div>
+        </div>
+    </div>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script src="bootstrap/js/bootstrap.js"></script>
+</body>
+</html>

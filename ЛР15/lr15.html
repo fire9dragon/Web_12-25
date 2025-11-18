@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР 15 — ToDoList</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 50px;
+    }
+    .todo-container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .task.done span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    button {
+      margin-left: 5px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #clearBtn {
+      background: crimson;
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+function ToDoList() {
+  // Контейнер приложения
+  const container = document.createElement('div');
+  container.className = 'todo-container';
+  document.body.appendChild(container);
+
+  // Заголовок
+  const title = document.createElement('h2');
+  title.textContent = 'Список задач';
+  container.appendChild(title);
+
+  // Поле ввода
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.placeholder = 'Введите задачу и нажмите Enter';
+  container.appendChild(input);
+
+  // Контейнер для задач
+  const list = document.createElement('div');
+  container.appendChild(list);
+
+  // Кнопка очистки
+  const clearBtn = document.createElement('button');
+  clearBtn.id = 'clearBtn';
+  clearBtn.textContent = 'Очистить список';
+  container.appendChild(clearBtn);
+
+  // --- Обработчики событий ---
+
+  // Добавление задачи при Enter
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && input.value.trim() !== '') {
+      addTask(input.value.trim());
+      input.value = '';
+    }
+  });
+
+  // Очистить весь список
+  clearBtn.addEventListener('click', () => {
+    list.innerHTML = '';
+  });
+
+  // Функция добавления задачи
+  function addTask(text) {
+    const task = document.createElement('div');
+    task.className = 'task';
+
+    const span = document.createElement('span');
+    span.textContent = text;
+    task.appendChild(span);
+
+    // Чекбокс (в виде кнопки)
+    const checkBtn = document.createElement('button');
+    checkBtn.textContent = '✔';
+    checkBtn.addEventListener('click', () => {
+      task.classList.toggle('done');
+    });
+    task.appendChild(checkBtn);
+
+    // Кнопка редактирования
+    const editBtn = document.createElement('button');
+    editBtn.textContent = '✎';
+    editBtn.addEventListener('click', () => {
+      const newText = prompt('Редактировать задачу:', span.textContent);
+      if (newText !== null && newText.trim() !== '') {
+        span.textContent = newText.trim();
+      }
+    });
+    task.appendChild(editBtn);
+
+    // Кнопка удаления
+    const delBtn = document.createElement('button');
+    delBtn.textContent = '✖';
+    delBtn.addEventListener('click', () => {
+      task.remove();
+    });
+    task.appendChild(delBtn);
+
+    list.appendChild(task);
+  }
+}
+
+// Вызов функции для создания списка
+ToDoList();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №17: Обработчики событий JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .task-block { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+        .task-block h3 { margin-top: 0; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+        /* Стили для Задания 4 (мини-калькулятор) */
+        #calcDisplay { margin-bottom: 10px; padding: 5px; width: 150px; text-align: right; }
+        #calculatorButtons button { width: 40px; height: 40px; margin: 2px; }
+        /* Стили для Задания 2 (картинка) */
+        #myImage { border: 1px solid black; }
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторная работа №17: Выполнение заданий</h1>
+    <p>Цель работы: исследовать работу по назначению обработчиков событий DOM-элементам на языке JavaScript.</p>
+    
+    <div class="task-block">
+        <h3>1. Алерт с содержимым текстового поля</h3>
+        <p>На страницу добавлено текстовое поле и кнопка, по нажатию на которую будет вызываться алерт с содержимым поля.</p>
+        <input type="text" id="textField1" placeholder="Введите что-нибудь здесь">
+        <button onclick="showAlert()">Показать содержимое</button>
+    </div>
+
+    <div class="task-block">
+        <h3>2. Переключение картинки (Toggle)</h3>
+        <p>Картинка будет меняться на другую при нажатии, и сменится на исходную при повторном нажатии.</p>
+        
+        <img id="myImage" src="image1.png" alt="Изображение 1" style="width: 200px; height: 150px;">
+        <br><br>
+        <button id="toggleImageBtn">Сменить изображение</button>
+    </div>
+
+    <div class="task-block">
+        <h3>3. Кнопка-счетчик</h3>
+        <p>При нажатии на кнопку, число внутри кнопки будет увеличиваться.</p>
+        <button id="counterButton">0</button>
+    </div>
+
+    <div class="task-block">
+        <h3>4. Ввод символов в поле (повторение программы)</h3>
+        <p>При нажатии на кнопку в текстовое поле добавляется соответствующий символ.</p>
+        <input type="text" id="calcDisplay" readonly placeholder="Ввод символов">
+        <div id="calculatorButtons">
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="appendToDisplay('+')">+</button>
+            <br>
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('-')">-</button>
+            <br>
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('*')">*</button>
+            <br>
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('/')">/</button>
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="appendToDisplay('=')">=</button>
+        </div>
+    </div>
+
+
+    <script>
+        // === Задание 1: Алерт с содержимым ===
+        function showAlert() {
+            // Получаем элемент текстового поля по ID
+            const content = document.getElementById('textField1').value;
+            // Вызываем алерт с его содержимым
+            alert("Содержимое поля: " + content);
+        }
+
+        // === Задание 2: Переключение картинки ===
+        // Используем document.getElementById для получения элементов
+        const imgElement = document.getElementById('myImage');
+        const toggleButton = document.getElementById('toggleImageBtn');
+
+        // Пути к изображениям. Замените на реальные пути!
+        const imagePath1 = 'image1.png'; // Исходное изображение
+        const imagePath2 = 'image2.png'; // Альтернативное изображение
+
+        // Назначаем обработчик события с помощью addEventListener
+        toggleButton.addEventListener('click', function() {
+            // Свойство src возвращает полный URL. Используем метод endsWith для сравнения части пути.
+            if (imgElement.src.endsWith(imagePath1)) {
+                // Если сейчас image1.jpg, меняем на image2.jpg
+                imgElement.src = imagePath2;
+                imgElement.alt = "Изображение 2";
+            } else {
+                // Иначе меняем обратно на image1.jpg
+                imgElement.src = imagePath1;
+                imgElement.alt = "Изображение 1";
+            }
+        });
+
+
+        // === Задание 3: Кнопка-счетчик ===
+        const counterButton = document.getElementById('counterButton');
+        let count = 0; // Переменная для хранения состояния счетчика
+
+        // Назначаем обработчик события с помощью addEventListener
+        counterButton.addEventListener('click', function() {
+            // Увеличиваем счетчик на 1
+            count++;
+            // Обновляем текст внутри кнопки (используя this, который ссылается на саму кнопку)
+            this.textContent = count;
+        });
+
+        // === Задание 4: Ввод символов в поле ===
+        const display = document.getElementById('calcDisplay');
+
+        // Функция для добавления символа в поле
+        function appendToDisplay(char) {
+            // Добавляем символ к текущему значению поля
+            display.value += char;
+        }
+
+        // Дополнительная функция для очистки поля (кнопка 'C')
+        function clearDisplay() {
+            display.value = '';
+        }
+    </script>
+
+</body>
+</html>

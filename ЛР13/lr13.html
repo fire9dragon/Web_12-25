@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .contacts {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            display: grid;
+            gap: 10px;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #contact-list {
+            margin-top: 20px;
+        }
+        .contact-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-actions {
+            display: flex;
+            gap: 5px;
+        }
+        .edit-btn {
+            background: #ffc107;
+        }
+        .remove-btn {
+            background: #dc3545;
+        }
+        @media (max-width: 600px) {
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .contact-actions {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        class User {
+            constructor(data) {
+                this.data = data;
+            }
+            edit(obj) {
+                this.data = { ...this.data, ...obj };
+            }
+            get() {
+                return this.data;
+            }
+        }
+
+        class Contacts {
+            constructor() {
+                this.data = [];
+            }
+            add(data) {
+                const user = new User(data);
+                this.data.push(user);
+            }
+            edit(id, obj) {
+                const user = this.data.find(u => u.get().id === id);
+                if (user) {
+                    user.edit(obj);
+                }
+            }
+            remove(id) {
+                this.data = this.data.filter(u => u.get().id !== id);
+            }
+            get() {
+                return this.data.map(u => u.get());
+            }
+        }
+
+        class ContactsApp extends Contacts {
+            constructor() {
+                super();
+                this.app = document.createElement('div');
+                this.app.className = 'contacts';
+                document.body.appendChild(this.app);
+                this.currentEditId = null;
+                this.createInterface();
+                this.updateList();
+            }
+            createInterface() {
+                this.app.innerHTML = `
+                    <h1>Contacts App</h1>
+                    <form id="contact-form">
+                        <input type="text" id="name" placeholder="Name" required>
+                        <input type="email" id="email" placeholder="Email" required>
+                        <input type="text" id="address" placeholder="Address" required>
+                        <input type="tel" id="phone" placeholder="Phone" required>
+                        <button type="submit" id="add-btn">Add Contact</button>
+                    </form>
+                    <div id="contact-list"></div>
+                `;
+                const form = this.app.querySelector('#contact-form');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.onAdd(e);
+                });
+            }
+            onAdd(event) {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const address = document.getElementById('address').value;
+                const phone = document.getElementById('phone').value;
+                const id = this.currentEditId || Date.now();
+                const data = { id, name, email, address, phone };
+
+                if (this.currentEditId) {
+                    super.edit(this.currentEditId, data);
+                    this.currentEditId = null;
+                    document.getElementById('add-btn').textContent = 'Add Contact';
+                } else {
+                    super.add(data);
+                }
+
+                this.clearForm();
+                this.updateList();
+            }
+            onEdit(id) {
+                const contact = super.get().find(c => c.id === id);
+                if (contact) {
+                    document.getElementById('name').value = contact.name;
+                    document.getElementById('email').value = contact.email;
+                    document.getElementById('address').value = contact.address;
+                    document.getElementById('phone').value = contact.phone;
+                    this.currentEditId = id;
+                    document.getElementById('add-btn').textContent = 'Update Contact';
+                }
+            }
+            onRemove(id) {
+                super.remove(id);
+                this.updateList();
+            }
+            clearForm() {
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('address').value = '';
+                document.getElementById('phone').value = '';
+            }
+            updateList() {
+                const list = document.getElementById('contact-list');
+                list.innerHTML = '';
+                const contacts = super.get();
+                contacts.forEach(contact => {
+                    const item = document.createElement('div');
+                    item.className = 'contact-item';
+                    item.innerHTML = `
+                        <div class="contact-info">
+                            <strong>${contact.name}</strong><br>
+                            Email: ${contact.email}<br>
+                            Address: ${contact.address}<br>
+                            Phone: ${contact.phone}
+                        </div>
+                        <div class="contact-actions">
+                            <button class="edit-btn" data-id="${contact.id}">Edit</button>
+                            <button class="remove-btn" data-id="${contact.id}">Remove</button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+
+                // Bind events
+                list.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.addEventListener('click', () => this.onEdit(parseInt(btn.dataset.id)));
+                });
+                list.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.addEventListener('click', () => this.onRemove(parseInt(btn.dataset.id)));
+                });
+            }
+            get() {
+                return super.get();
+            }
+        }
+
+        // Initialize the app
+        const app = new ContactsApp();
+    </script>
+</body>
+</html>

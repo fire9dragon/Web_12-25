@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>// Класс User — отдельный контакт
+        class User {
+            constructor(data) {
+                this.data = data; // { id, name, email, address, phone }
+            }
+
+            edit(obj) {
+                this.data = { ...this.data, ...obj };
+            }
+
+            get() {
+                return this.data;
+            }
+        }
+
+        // Класс Contacts — управление всеми контактами
+        class Contacts {
+            constructor() {
+                this.data = []; // массив объектов User
+            }
+
+            add(contactData) {
+                const newUser = new User(contactData);
+                this.data.push(newUser);
+            }
+
+            edit(id, obj) {
+                const user = this.data.find(u => u.get().id === id);
+                if (user) user.edit(obj);
+            }
+
+            remove(id) {
+                this.data = this.data.filter(u => u.get().id !== id);
+            }
+
+            get() {
+                return this.data.map(u => u.get());
+            }
+        }
+
+        // Класс ContactsApp — интерфейс приложения
+        class ContactsApp extends Contacts {
+            constructor() {
+                super();
+                this.app = document.createElement('div');
+                this.app.className = 'contacts';
+                document.body.appendChild(this.app);
+                this.renderUI();
+            }
+
+            renderUI() {
+                this.app.innerHTML = `
+      <h2>Контакты</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Имя" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="text" id="address" placeholder="Адрес" />
+        <input type="text" id="phone" placeholder="Телефон" />
+        <button type="submit">Добавить</button>
+      </form>
+      <div id="contactsList"></div>
+    `;
+
+                this.form = this.app.querySelector('#contactForm');
+                this.list = this.app.querySelector('#contactsList');
+
+                this.form.addEventListener('submit', e => {
+                    e.preventDefault();
+                    this.onAdd();
+                });
+
+                this.get(); // обновить список
+            }
+
+            onAdd() {
+                const data = {
+                    id: Date.now(),
+                    name: this.form.name.value,
+                    email: this.form.email.value,
+                    address: this.form.address.value,
+                    phone: this.form.phone.value
+                };
+
+                this.add(data);
+                this.form.reset();
+                this.get();
+            }
+
+            onRemove(id) {
+                this.remove(id);
+                this.get();
+            }
+
+            onEdit(id) {
+                const user = this.data.find(u => u.get().id === id);
+                if (!user) return;
+                const newName = prompt("Введите новое имя:", user.get().name);
+                if (newName) user.edit({ name: newName });
+                this.get();
+            }
+
+            get() {
+                super.get();
+                this.list.innerHTML = '';
+                this.data.forEach(u => {
+                    const { id, name, email, address, phone } = u.get();
+                    const el = document.createElement('div');
+                    el.className = 'contact';
+                    el.innerHTML = `
+        <p><b>${name}</b></p>
+        <p>${email}</p>
+        <p>${address}</p>
+        <p>${phone}</p>
+        <button onclick="app.onEdit(${id})">Редактировать</button>
+        <button onclick="app.onRemove(${id})">Удалить</button>
+      `;
+                    this.list.appendChild(el);
+                });
+            }
+        }
+
+        // Запуск приложения
+        const app = new ContactsApp();
+    </script>
+</body>
+
+</html>

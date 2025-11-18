@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ToDo List — ЛР №16</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+    #todo-container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 5px 0;
+      padding: 5px;
+      background: #f9f9f9;
+      border-radius: 5px;
+    }
+    li.completed span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    button {
+      margin-left: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="todo-container">
+  <h2>ToDo List</h2>
+  <input type="text" id="taskInput" placeholder="Введите задачу">
+  <button id="addBtn">Добавить</button>
+  <button id="deleteCompletedBtn">Удалить выполненные</button>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+  const taskInput = document.getElementById('taskInput');
+  const addBtn = document.getElementById('addBtn');
+  const deleteCompletedBtn = document.getElementById('deleteCompletedBtn');
+  const taskList = document.getElementById('taskList');
+
+  // Добавление новой задачи
+  addBtn.addEventListener('click', () => {
+    const taskText = taskInput.value.trim();
+    if (taskText === '') return;
+
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.textContent = taskText;
+
+    // Кнопка удаления конкретной задачи
+    const delBtn = document.createElement('button');
+    delBtn.textContent = 'Удалить';
+    delBtn.addEventListener('click', () => li.remove());
+
+    // Отмечаем выполнение по клику на текст
+    span.addEventListener('click', () => {
+      li.classList.toggle('completed');
+    });
+
+    li.appendChild(span);
+    li.appendChild(delBtn);
+    taskList.appendChild(li);
+    taskInput.value = '';
+  });
+
+  // Удаление всех выполненных задач
+  deleteCompletedBtn.addEventListener('click', () => {
+    const completedTasks = document.querySelectorAll('.completed');
+    completedTasks.forEach(task => task.remove());
+  });
+</script>
+
+</body>
+</html>
